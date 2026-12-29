@@ -1,6 +1,2 @@
-
-import logger from "../shared/logger/logger.js";
-
-export const container = {
-  logger,
-};
+export { coreContainer } from "./core.container.js";
+export { middlewareContainer } from "./middleware.container.js";

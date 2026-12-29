@@ -1,19 +1,17 @@
 
 import express from "express";
-import { container } from "./container/index.js";
-import httpLogger from "./middlewares/http-logger.middleware.js";
-import errorHandler from "./middlewares/error-handler.middleware.js";
+import { coreContainer, middlewareContainer } from "./container/index.js";
 
 const app = express();
 
 // HTTP logging
-app.use(httpLogger);
+app.use(middlewareContainer.httpLogger);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get("/health", (_req, res) => {
-  container.logger.info("Health check requested");
+  coreContainer.logger.info("Health check requested");
 
   res.status(200).json({
     success: true,
@@ -29,7 +27,7 @@ app.use((_req, res) => {
   });
 });
 
-app.use(errorHandler);
+app.use(middlewareContainer.errorHandler);
 
 
 export default app;

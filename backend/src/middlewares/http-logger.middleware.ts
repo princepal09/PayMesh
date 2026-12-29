@@ -1,29 +1,29 @@
 
-import {pinoHttp} from "pino-http";
-import { container } from "../container/index.js";
+import { pinoHttp } from "pino-http";
+import type pino from "pino";
 
-const httpLogger = pinoHttp({
-  logger: container.logger,
+export const createHttpLogger = (logger: pino.Logger) => {
+  return pinoHttp({
+    logger,
 
-  customLogLevel(_req, res, err) {
-    if (err || res.statusCode >= 500) return "error";
-    if (res.statusCode >= 400) return "warn";
-    return "info";
-  },
-
-  serializers: {
-    req(req) {
-      return {
-        method: req.method,
-        url: req.url,
-      };
+    customLogLevel(_req, res, err) {
+      if (err || res.statusCode >= 500) return "error";
+      if (res.statusCode >= 400) return "warn";
+      return "info";
     },
-    res(res) {
-      return {
-        statusCode: res.statusCode,
-      };
-    },
-  },
-});
 
-export default httpLogger;
+    serializers: {
+      req(req) {
+        return {
+          method: req.method,
+          url: req.url,
+        };
+      },
+      res(res) {
+        return {
+          statusCode: res.statusCode,
+        };
+      },
+    },
+  });
+};
