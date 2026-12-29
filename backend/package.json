@@ -1,0 +1,43 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "An offline-first peer-to-peer payment transmission system using simulated mesh networking, encrypted packets, store-and-forward communication, and deferred backend settlement.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "npx prisma@7 generate",
+    "db:migrate": "npx prisma@7 migrate dev",
+    "prisma:migrate:create": "npx prisma@7 migrate dev --create-only",
+    "db:deploy": "npx prisma@7 migrate deploy",
+    "db:push": "npx prisma@7 db push",
+    "prisma:studio": "npx prisma@7 studio"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "pino-pretty": "^13.2.0",
+    "prettier": "^3.10.3",
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  }
+}
