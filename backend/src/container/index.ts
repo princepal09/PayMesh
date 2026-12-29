@@ -1,2 +1,2 @@
-export { coreContainer } from "./core.container.js";
+export { coreContainer } from "./infrastructure.container.js";
 export { middlewareContainer } from "./middleware.container.js";
